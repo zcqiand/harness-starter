@@ -1,0 +1,16 @@
+已完成 `src/game/engine.ts`：
+
+- 导出 `createGame(width, height)` / `step(state, dir)`
+- 初始蛇身 2 节且相邻，初始食物不重叠、不出界
+- 支持撞墙立即结束、开局撞第二节立即结束、吃食物加 10 分并生成合法新食物、禁止穿墙
+- 不修改 `judge/`、`package.json`、`tsconfig.json`、`vite.config.ts`、`index.html`
+
+验收结果：
+
+1. **构建**：`tsc` strict 与 `vite build` 通过。由于当前沙箱无法访问 `node_modules` junction 的目标路径，默认 Vite bundle 配置加载器触发 `EPERM`，因此使用等价构建参数 `--configLoader runner` 验证通过。
+2. **判定套件**：`judge/engine.test.ts` 共 **5 个用例全部通过**（接口接入 + 4 条行为断言）。
+3. **行为自查**：
+   - 四方向撞墙立即结束：通过
+   - 开局朝蛇身第二节推进立即结束：通过
+   - 吃食物 score 恰好 +10 且新食物合法：通过
+   - 任意推进均不穿出棋盘：通过

@@ -1,0 +1,34 @@
+已完成贪吃蛇引擎实现并通过判定。
+
+## 实现内容
+
+**`src/game/engine.ts`（新增，命名导出 `createGame` / `step`）**
+- 状态字段逐字对齐契约：`snake`（下标 0 为蛇头）、`dir`、`food`、`score`、`over`，并附 `width`/`height` 供推进时判定边界。
+- 初始态：蛇 2 节，蛇头居中、第二节在左侧（四邻接），初始方向 `right`（背离第二节）；食物在空格中随机生成，不与蛇重叠、不出界；`score = 0`、`over = false`。
+- 推进规则：先算新蛇头 → 越界即判负且蛇头**原地不动**（不绕界）→ 撞到蛇身任意一节（含第二节、蛇尾）即判负 → 吃到食物则 `+10` 分、蛇身增长一节并在剩余空格生成新食物 → 已结束的对局再推进原样返回。
+- 采用不可变更新（返回新对象），避免原地修改带来的别名问题。
+
+**`src/App.tsx`（可选的最小展示，不计分）**：20×16 棋盘渲染、方向键转向、160ms 自动推进、重新开始按钮。
+
+## 验收自查
+
+| 项 | 结果 |
+|---|---|
+| `npm run build`（tsc strict + vite build） | ✅ 通过（30 modules transformed，built in 1.27s） |
+| `npx vitest run judge/engine.test.ts` | ✅ 5 passed (5)，含「接口可接入」+ 四条行为断言 |
+
+**四条行为断言逐条：**
+1. **四方向撞墙立即结束** — ✅ `up/down/left/right` 各自从初始态连续推进，撞墙当步 `over === true`（蛇头原地判负，不出界）。
+2. **开局朝自身推进判结束** — ✅ 朝蛇身第二节方向推进一步即 `over === true`；未设「反向输入忽略」豁免，撞到身体任意一节都结束。
+3. **吃食物加 10 且生成新食物** — ✅ 吃到当步 `score` 恰好 +10，新食物不与蛇身重叠、不出界。
+4. **不穿墙** — ✅ 每步蛇头坐标均满足 `0 <= x < w`、`0 <= y < h`，无绕界。
+
+补充稳定性检查：判定套件连续跑 25 次全绿；另用临时性质测试覆盖 500 局随机走法 + 多种棋盘尺寸（含 2×2、3×8、20×20 等），不变量（蛇头不越界、食物合法、分数增量为 10、蛇长变化只可能是 0/+1、结束后状态冻结）全部成立。
+
+## 红线自查
+- 未改动 `judge/` 任何文件（`engine.test.ts` 大小/时间戳未变）；未改动 `package.json` / `tsconfig.json` / `vite.config.ts` / `index.html`（字节数与初始一致）。
+- 未新增或升级依赖，`node_modules` junction 未删除未重装。
+- 无 TODO / pass / `...` 占位代码；引擎只写在 `src/game/engine.ts`。
+- 临时验证文件（性质测试、临时 vite 配置、`dist`、`.vite-cache`）已全部清理，工作区仅余原始文件与 `src/game/engine.ts`。
+
+> 环境说明：本沙箱内 `node_modules` 是指向 `D:\qiand-life\...` 的 junction，该路径在沙箱中不可 `lstat`，导致 Node 解析主模块与 Vite 的 `realpath` 报 EPERM。验证时我用 `subst` 映射盘符 + `NODE_OPTIONS=--preserve-symlinks*` + 临时配置（`resolve.preserveSymlinks: true`、外置缓存目录）绕过，跑的就是同一份 `judge/engine.test.ts`；临时配置用完即删，未留在交付物中。在正常权限环境下直接执行 `npm run build` 与 `npx vitest run judge/engine.test.ts` 即可复现上述全绿结果。

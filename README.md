@@ -26,3 +26,19 @@ node scripts/doctor.mjs   # 工具链体检：Node / Python / Godot
 - `src/` —— ch6 可验证项目（贪吃蛇进阶页面骨架已立，逻辑随章节灌）
 
 工程纪律见 [CLAUDE.md](CLAUDE.md)。
+
+## 配套书籍及章节映射
+
+> 同一案例仓后续接入其他书籍时，在此节下新增书籍小节。
+
+### 书一《Harness 工程：Codex 智能游戏开发入门》
+
+- 书稿定位：xr-know-022，第 4、5、6 章正文代码块挂本仓 `source=` 锚点
+- 配套版本：`v0.1.1-20261120`（registry 冻结 tag，代码以此为准）
+
+| 章 | 章题 | 对应源文件 |
+| :--- | :--- | :--- |
+| 4 | 环境搭建 | `src/lib/scorebook.ts` |
+| 5 | Harness 入门 | `src/lib/rng.ts` + `src/rules/registry.ts` + `src/ui/ProvenancePanel.tsx` |
+| 6 | 第一个可验证项目 | `src/lib/board.ts` + `src/lib/engine.ts` + `src/App.tsx` + `src/ui/BoardView.tsx` + `src/ui/Hud.tsx` + `src/ui/RuleSidebar.tsx` |
+

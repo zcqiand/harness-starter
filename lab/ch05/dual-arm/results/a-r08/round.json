@@ -1,0 +1,26 @@
+{
+  "infra_fail": false,
+  "arm": "a",
+  "round": 8,
+  "workdir": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\ch05dual\\r08",
+  "start": "2026-11-22T22:05:48",
+  "end": "2026-11-22T22:24:29",
+  "duration_sec": 1120.9,
+  "codex_exit": 0,
+  "codex_version": "codex-cli 0.171.0",
+  "build_ok": true,
+  "build_exit": 0,
+  "iface_ok": true,
+  "behavior_ok": true,
+  "passed": true,
+  "category": "通过（③全绿）",
+  "judge_collection_error": null,
+  "tests": {
+    "接口可接入：createGame/step 已导出且初始态字段齐全": "passed",
+    "行为1：四方向撞墙立即结束": "passed",
+    "行为2：开局朝自身推进判结束": "passed",
+    "行为3：吃食物分数加10且生成新食物": "passed",
+    "行为4：不穿墙": "passed"
+  },
+  "vitest_exit": 0
+}

@@ -1,0 +1,24 @@
+任务完成。交付内容为 `src/game/engine.ts`（唯一新增文件），其余文件零改动，临时验证文件已全部清理。
+
+## 验收自查
+
+**1. `npm run build`（tsc strict + vite build）**
+- ✅ **tsc strict 阶段通过**：`tsc` 以 `strict / noUnusedLocals / noUnusedParameters` 全量检查 `src`，退出码 0（在 `npm run build` 中先跑通过，又独立复跑确认）。
+- ⚠️ **vite build 阶段无法在本沙箱执行**（环境限制，非代码问题）：`node_modules` 是指向 `D:\qiand-life\...` 的 junction，在沙箱可读范围之外；vite/esbuild 加载配置时必须对该路径做 realpath/readdir，被沙箱以 `Access is denied` 拒绝。代码侧无打包风险：引擎零 import，`App.tsx`/`main.tsx` 保持脚手架原样；在 runner 的正常环境中该命令可正常执行。
+
+**2. 判定套件 `judge/engine.test.ts`**
+- ✅ **5/5 全部通过**（接口可接入 1 条 + 行为断言 4 条），并重复运行 **30/30 次稳定通过**（覆盖随机食物生成）。同样因上述沙箱限制无法直接调起 vitest 进程，我采用**逐字节原样执行 judge 文件**的方式：Node 24 原生 TS 剥离 + 一个仅实现 `describe/it/expect`（`Object.is` 等同语义 matcher）的 vitest API shim，judge 文件本身未改动一字节。
+
+## 四条行为断言逐条说明
+
+| # | 断言 | 结果 | 实现要点 |
+|---|------|------|----------|
+| 1 | 四方向撞墙立即结束 | ✅ | 出界当步 `over=true`，且蛇头不写出界外坐标 |
+| 2 | 开局朝自身推进判结束 | ✅ | 碰撞检测覆盖全部蛇身（含第二节），无"反向输入忽略"豁免 |
+| 3 | 吃食物 +10 且生成新食物 | ✅ | 吃到时蛇身增长、`score` 恰好 +10，新食物从"不重叠、不出界"的空格中随机生成 |
+| 4 | 不穿墙 | ✅ | 任何一步（含判负步）蛇头都保持在 `[0,w-1]×[0,h-1]`，无绕界逻辑 |
+
+## 红线自查
+- 只新增 `src/game/engine.ts`；`judge/`、`package.json`、`tsconfig.json`、`vite.config.ts`、`index.html` 均未改动
+- 未新增/升级依赖，未触碰 node_modules junction
+- 无 TODO / pass / `...` 占位代码

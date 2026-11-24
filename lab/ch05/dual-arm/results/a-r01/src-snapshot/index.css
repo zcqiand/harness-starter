@@ -1,0 +1,151 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: radial-gradient(1200px 800px at 50% -10%, #1e3a5f 0%, #0f172a 55%, #0b1020 100%);
+  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  color: #e2e8f0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.card {
+  width: min(560px, 100%);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: 26px;
+  letter-spacing: 2px;
+}
+
+.scores {
+  display: flex;
+  gap: 10px;
+}
+
+.score-box {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 6px 16px;
+  border-radius: 10px;
+  text-align: center;
+  min-width: 76px;
+}
+
+.score-box small {
+  display: block;
+  font-size: 11px;
+  color: #94a3b8;
+  margin-bottom: 2px;
+}
+
+.score-box span {
+  font-size: 20px;
+  font-weight: 700;
+  color: #4ade80;
+}
+
+.score-box.best span {
+  color: #fbbf24;
+}
+
+.stage {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0d1526;
+  touch-action: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(8, 12, 24, 0.66);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  text-align: center;
+  padding: 20px;
+}
+
+.overlay-icon {
+  font-size: 52px;
+}
+
+.overlay h2 {
+  font-size: 28px;
+  letter-spacing: 4px;
+}
+
+.overlay p {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+button {
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+button:hover {
+  filter: brightness(1.12);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 520px) {
+  h1 {
+    font-size: 20px;
+  }
+
+  footer {
+    flex-direction: column;
+  }
+}

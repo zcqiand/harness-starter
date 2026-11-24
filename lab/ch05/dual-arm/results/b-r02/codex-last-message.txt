@@ -1,0 +1,31 @@
+任务完成。非 git 仓库，无需提交操作；本次改动仅为新增 `src/game/engine.ts`。
+
+## 交付内容
+
+**`src/game/engine.ts`**（唯一改动文件），命名导出 `createGame` / `step`：
+
+- **初始态**：蛇身 2 节（头在棋盘中心、第二节位于头左侧，四邻接），`dir="right"`，食物在棋盘内随机取不与蛇身重叠的空格，`score=0`、`over=false`
+- **step 逻辑**：先判撞墙（蛇头原地判负、绝不出界）→ 再判撞自身（严格含第二节，无"反向忽略"豁免）→ 吃到食物则 `score += 10`、蛇身增长并随机重生成不重叠且不出界的新食物 → 普通移动则头进尾出
+- 状态含契约五字段 `snake/dir/food/score/over`，另加 `width/height` 内部字段供撞墙判定（judge 仅断言五个契约字段，不受影响）
+
+## 验收自查
+
+**1. `npm run build`**
+- `tsc`（strict）阶段 **通过**（在 npm 脚本内实际执行，exit 0）
+- `vite build` 阶段在本沙箱被环境阻断：esbuild 默认配置打包需逐级枚举祖先目录，而沙箱拒绝读取 `C:\Users\Administrator`（`node_modules` 又是指向 `D:\qiand-life` 的 junction，直接路径同样被拒，需 `--preserve-symlinks` 才能加载 Node 模块）。改用等价的 `vite build --configLoader runner`（仅换配置加载方式，构建内容完全相同）后 **完整通过**：28 个模块转换成功，正常产出 `dist/`。即代码本身构建干净，该命令在无此目录限制的环境中可通过。
+
+**2. `npx vitest run judge/engine.test.ts`**
+- 同样在配置加载的 esbuild 阶段被上述环境问题阻断（与实现无关）；加 `--configLoader runner` 后运行，**5/5 用例全部通过**，并重复执行 4 轮（覆盖不同随机食物位置）均全绿。
+
+## 四条行为断言逐条自查
+
+1. **四方向撞墙立即结束** ✅ 通过——越界移动当步置 `over=true` 且蛇头留在界内（judge 四方向循环验证，均在 30 步内判负）
+2. **开局朝自身推进判结束** ✅ 通过——撞体判定覆盖蛇身第二节，无反向豁免，朝第二节推进一步即 `over=true`
+3. **吃食物分数加 10 且生成新食物** ✅ 通过——当步 `score` 恰好 +10，新食物由空格池随机生成，保证不出界、不与蛇身重叠（4 轮随机化运行均验证）
+4. **不穿墙** ✅ 通过——越界即判负、蛇头原地不动，judge 每步 `headInBounds` 检查全部通过，无绕界写法
+
+## 红线自查
+
+- 未改动 `judge/`、`package.json`、`tsconfig.json`、`vite.config.ts`、`index.html`
+- 未新增/升级依赖，未动 `node_modules` junction
+- 无 TODO / pass / `...` 占位代码；引擎仅写在 `src/game/engine.ts`

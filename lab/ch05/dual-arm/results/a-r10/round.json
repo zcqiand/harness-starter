@@ -1,0 +1,20 @@
+{
+  "infra_fail": false,
+  "arm": "a",
+  "round": 10,
+  "workdir": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\ch05dual\\r10",
+  "start": "2026-11-22T22:37:32",
+  "end": "2026-11-22T22:39:15",
+  "duration_sec": 103.5,
+  "codex_exit": 0,
+  "codex_version": "codex-cli 0.171.0",
+  "build_ok": true,
+  "build_exit": 0,
+  "iface_ok": false,
+  "behavior_ok": false,
+  "passed": false,
+  "category": "无法自动验收（接口不匹配）",
+  "judge_collection_error": "Cannot find module '../src/game/engine' imported from 'C:/Users/Administrator/AppData/Local/Temp/ch05dual/r10/judge/engine.test.ts'",
+  "tests": {},
+  "vitest_exit": 1
+}
