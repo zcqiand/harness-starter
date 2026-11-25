@@ -10,3 +10,6 @@ _work/
 
 # suite 门禁运行产物
 .state/
+
+# ch04 快照仓为独立 git 仓，摘 gitlink 后不入父仓（2026-11-24 判例）
+lab/ch04/
