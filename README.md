@@ -1,46 +1,45 @@
 # harness-starter
 
-简体中文 | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md)
+English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md)
 
-书《Harness 工程：Codex 智能游戏开发入门》（xr-know-022）配套仓——读者第一块 Harness 实验田。
+Companion repo for the book *Harness Engineering: Getting Started with Codex AI Game Development* (xr-know-022) — the reader's first Harness playground.
 
-| 字段 | 值 |
+| Field | Value |
 |---|---|
-| 绑定章节 | ch4 环境搭建 / ch5 Harness 入门 / ch6 第一个可验证项目 |
-| 技术栈 | TypeScript + React 19 + Tailwind 4 + Vite；ch4 侧 Shell/Node 脚本 |
-| 测试 | vitest（无 Key 无网全绿） |
-| 状态 | 骨架（2026-11-18 建仓；游戏逻辑随书稿章节逐批灌入） |
+| Bound chapters | ch4 Environment Setup / ch5 Harness Basics / ch6 The First Verifiable Project |
+| Tech stack | TypeScript + React 19 + Tailwind 4 + Vite; Shell/Node scripts on the ch4 side |
+| Testing | vitest (all green with no API key and no network) |
+| Status | Skeleton (repo created 2026-11-18; game logic lands in batches alongside the book chapters) |
 
-## 快速开始
+## Quick Start
 
 ```bash
 npm install --registry=https://registry.npmmirror.com
-npm run dev      # 本地起页
-npm run build    # tsc strict + vite 构建门
-npm test         # vitest 断言门
-node scripts/doctor.mjs   # 工具链体检：Node / Python / Godot
+npm run dev      # serve the page locally
+npm run build    # tsc strict + vite build gate
+npm test         # vitest assertion gate
+node scripts/doctor.mjs   # toolchain health check: Node / Python / Godot
 ```
 
-## 目录速览
+## Directory at a Glance
 
-- `scripts/` —— ch4 工具链脚本（体检 / 备份 / 项目切换）
-- `lab/` —— ch5 双臂对比实验载体（随 ch5 章节落）
-- `src/` —— ch6 可验证项目（贪吃蛇进阶页面骨架已立，逻辑随章节灌）
+- `scripts/` — ch4 toolchain scripts (health check / backup / project switching)
+- `lab/` — vehicle for the ch5 two-arm comparison experiment (lands with ch5)
+- `src/` — the ch6 verifiable project (skeleton of the advanced Snake page is in place; logic lands chapter by chapter)
 
-工程纪律见 [CLAUDE.md](CLAUDE.md)。
+Engineering discipline is documented in [CLAUDE.md](CLAUDE.md).
 
-## 配套书籍及章节映射
+## Companion Books and Chapter Mapping
 
-> 同一案例仓后续接入其他书籍时，在此节下新增书籍小节。
+> When this case repo later binds to other books, add a book subsection under this section.
 
-### 书一《Harness 工程：Codex 智能游戏开发入门》
+### Book 1: *Harness Engineering: Getting Started with Codex AI Game Development*
 
-- 书稿定位：xr-know-022，第 4、5、6 章正文代码块挂本仓 `source=` 锚点
-- 配套版本：`v0.1.1-20261120`（registry 冻结 tag，代码以此为准）
+- Book positioning: xr-know-022; code blocks in chapters 4, 5 and 6 carry `source=` anchors into this repo
+- Companion version: `v0.1.1-20261120` (registry-frozen tag; the code at that tag is authoritative)
 
-| 章 | 章题 | 对应源文件 |
+| Chapter | Chapter Title | Corresponding Source Files |
 | :--- | :--- | :--- |
-| 4 | 环境搭建 | `src/lib/scorebook.ts` |
-| 5 | Harness 入门 | `src/lib/rng.ts` + `src/rules/registry.ts` + `src/ui/ProvenancePanel.tsx` |
-| 6 | 第一个可验证项目 | `src/lib/board.ts` + `src/lib/engine.ts` + `src/App.tsx` + `src/ui/BoardView.tsx` + `src/ui/Hud.tsx` + `src/ui/RuleSidebar.tsx` |
-
+| 4 | Environment Setup | `src/lib/scorebook.ts` |
+| 5 | Harness Basics | `src/lib/rng.ts` + `src/rules/registry.ts` + `src/ui/ProvenancePanel.tsx` |
+| 6 | The First Verifiable Project | `src/lib/board.ts` + `src/lib/engine.ts` + `src/App.tsx` + `src/ui/BoardView.tsx` + `src/ui/Hud.tsx` + `src/ui/RuleSidebar.tsx` |
