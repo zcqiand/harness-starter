@@ -15,7 +15,7 @@ export interface Receipt {
 /** 溯源面板三件套：规约引文（specQuote 逐字）/ 断言锚（测试文件+用例整链）/ 证据回执（最近一次绿 run）。 */
 export default function ProvenancePanel({ rule, receipt }: { rule: RuleMeta; receipt: Receipt }) {
   return (
-    <section aria-label="provenance" className="mt-4 rounded border border-slate-200 bg-slate-50 p-4 text-sm">
+    <section aria-label="provenance" data-fn="M05.F02.I02" className="mt-4 rounded border border-slate-200 bg-slate-50 p-4 text-sm">
       <h3 className="font-semibold text-slate-900 mb-2">
         溯源：{rule.title}（条款 {rule.specClause}）
       </h3>

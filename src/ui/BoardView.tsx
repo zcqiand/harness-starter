@@ -14,7 +14,7 @@ const CELL_CLASS: Record<Cell, string> = {
 /** 棋盘：20x20 格网纯渲染，格型只走语义类名，不掺游戏逻辑。 */
 export default function BoardView({ grid }: { grid: Cell[][] }) {
   return (
-    <div aria-label="board" className="grid grid-cols-[repeat(20,minmax(0,1fr))] gap-px w-fit bg-slate-300 p-px rounded">
+    <div aria-label="board" data-fn="M05.F01.I02" className="grid grid-cols-[repeat(20,minmax(0,1fr))] gap-px w-fit bg-slate-300 p-px rounded">
       {grid.flatMap((row, y) =>
         row.map((cell, x) => (
           <div

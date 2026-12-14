@@ -137,13 +137,14 @@ export default function App() {
   }, []);
 
   return (
-    <main className="mx-auto max-w-4xl p-6">
+    <main className="mx-auto max-w-4xl p-6" data-fn="M05.F01.I01">
       <h1 className="text-2xl font-bold mb-1">harness-starter · 可溯源规则贪吃蛇</h1>
       <p className="text-sm text-slate-500 mb-4">
         每条规则徽标可点开：规约引文 / 断言锚 / 证据回执三件套；规则触发时徽标点亮 1.5s。
       </p>
       <Hud score={state.score} speedLevel={Math.floor(state.score / 5)} best={best} />
       <div className="flex gap-6 flex-wrap items-start">
+        {/* @entry M01.F01.I02 — cellGrid 格网派生（查询型，入口=调用点） */}
         <BoardView grid={cellGrid(state)} />
         <RuleSidebar rules={RULES} lit={lit} onOpen={setSelected} />
       </div>

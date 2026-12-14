@@ -13,7 +13,7 @@ export default function RuleSidebar({
   onOpen: (rule: RuleMeta) => void;
 }) {
   return (
-    <aside className="min-w-56">
+    <aside className="min-w-56" data-fn="M05.F02.I01">
       <h2 className="text-sm font-semibold text-slate-500 mb-2">规则徽标（点开溯源）</h2>
       <ul className="space-y-1">
         {rules.map((r) => {

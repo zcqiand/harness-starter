@@ -1,0 +1,169 @@
+{
+  "_schema": "code-suite-handoff v1",
+  "_note": "写书的事实底，非逐字引用源。book 引用该 tag 的终态文件(带 source=)；此清单供作者对账建造顺序。",
+  "project": "harness-starter",
+  "tag": "v0.1.1-20261120",
+  "stack": "react-ts",
+  "gate_proof": {
+    "tag": "v0.1.1-20261120",
+    "checked_at": "2026-11-20T06:46:31+00:00",
+    "verified": false,
+    "all_green": true,
+    "method": "operator-asserted"
+  },
+  "function_tree": [
+    {
+      "fn_id": "M01.F01.I01",
+      "name": "网格与传送门常量",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F01.I02",
+      "name": "cellGrid 格网派生",
+      "type": "查询",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F02.I01",
+      "name": "createGame 新局创建",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F02.I02",
+      "name": "queueDir 方向输入队列",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F02.I03",
+      "name": "tick 单步推进",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F02.I04",
+      "name": "tickIntervalMs 速度档节拍",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F01.I01",
+      "name": "rngStep 状态步进",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F01.I02",
+      "name": "rngInt 区间取整",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03.F01.I01",
+      "name": "RULES 规则注册表",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F01.I01",
+      "name": "loadBest/saveBest 存取",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M05.F01.I01",
+      "name": "App 游戏主循环",
+      "type": "页面",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M05.F01.I02",
+      "name": "BoardView 棋盘渲染",
+      "type": "报表",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M05.F01.I03",
+      "name": "Hud 数值显示",
+      "type": "报表",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M05.F02.I01",
+      "name": "RuleSidebar 规则徽标侧栏",
+      "type": "按钮",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M05.F02.I02",
+      "name": "ProvenancePanel 溯源面板",
+      "type": "报表",
+      "status": "已上线"
+    }
+  ],
+  "trace": [],
+  "source_index": [
+    {
+      "fn_id": "M01.F01.I01",
+      "source_paths": [
+        "src\\lib\\board.ts"
+      ]
+    },
+    {
+      "fn_id": "M01.F01.I02",
+      "source_paths": [
+        "src\\lib\\engine.ts"
+      ]
+    },
+    {
+      "fn_id": "M02.F01.I01",
+      "source_paths": [
+        "src\\lib\\rng.ts"
+      ]
+    },
+    {
+      "fn_id": "M03.F01.I01",
+      "source_paths": [
+        "src\\rules\\registry.ts"
+      ]
+    },
+    {
+      "fn_id": "M04.F01.I01",
+      "source_paths": [
+        "src\\lib\\scorebook.ts"
+      ]
+    },
+    {
+      "fn_id": "M05.F01.I01",
+      "source_paths": [
+        "src\\App.tsx"
+      ]
+    },
+    {
+      "fn_id": "M05.F01.I02",
+      "source_paths": [
+        "src\\ui\\BoardView.tsx"
+      ]
+    },
+    {
+      "fn_id": "M05.F01.I03",
+      "source_paths": [
+        "src\\ui\\Hud.tsx"
+      ]
+    },
+    {
+      "fn_id": "M05.F02.I01",
+      "source_paths": [
+        "src\\ui\\RuleSidebar.tsx"
+      ]
+    },
+    {
+      "fn_id": "M05.F02.I02",
+      "source_paths": [
+        "src\\ui\\ProvenancePanel.tsx"
+      ]
+    }
+  ]
+}

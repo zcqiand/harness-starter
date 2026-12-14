@@ -2,7 +2,7 @@
 // @impl M05.F01.I03 — Hud 数值显示（function-tree M05.F01）
 export default function Hud({ score, speedLevel, best }: { score: number; speedLevel: number; best: number }) {
   return (
-    <div className="flex gap-6 items-baseline mb-4">
+    <div className="flex gap-6 items-baseline mb-4" data-fn="M05.F01.I03">
       <div className="text-sm text-slate-600">
         分数 <span className="text-xl font-bold text-slate-900">{score}</span>
       </div>
